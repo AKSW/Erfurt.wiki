@@ -1,0 +1,146 @@
+Following a short overview how you can start with the Erfurt-API as a standalone app. to interact with the data store over SPARQL.
+
+== Install Erfurt API ==
+Make a folder where you want.
+{{{
+mkdir MyErfurt
+}}}
+Clone the source files or download a zip release from github. Move these files into the new Folder. Get a copy of the Zend-Framework ([[download|http://framework.zend.com/download/latest]] or copy from or symlink to a exisiting ontowiki installation). Also put it in the folder.
+
+== Folder structure ==
+
+Now you should have following items in MyErfurt folder:
+
+  * MyErfurt / Erfurt - *Symbolic link or raw folder*
+  * MyErfurt / Zend - *Symbolic link or raw folder*
+
+== Give Erfurt DBS access ==
+
+Now, go into MyErfurt/Erfurt/Erfurt folder 
+
+{{{
+cd MyErfurt/Erfurt
+}}}
+
+and copy one of the config.ini-dist- files to config.ini. If you use MySQL, rename **config.ini-dist-mysql** to **config.ini**. For Virtuoso take the -virtuoso one. 
+
+{{{
+cp config.ini-dist-mysql config.ini
+}}}
+
+After that, update **config.ini** with your access data. You should change only this two items
+
+{{{
+store.zenddb.username 
+store.zenddb.password 
+}}}
+
+== Playing with fancy models ==
+
+Now create a file in MyErfurt-folder for your first steps, named "index.php". Open it and write:
+
+{{{
+$main_dir = rtrim(dirname(__FILE__), '/\\');
+
+# Set include paths
+$includePath  = get_include_path() . PATH_SEPARATOR;
+
+$includePath .= $main_dir . '/Erfurt/' . PATH_SEPARATOR;
+$includePath .= $main_dir . '/Erfurt/Erfurt/' . PATH_SEPARATOR;
+$includePath .= $main_dir . '/Zend/'. PATH_SEPARATOR;
+
+set_include_path($includePath);
+}}}
+
+Now we can include stuff from Erfurt-folder. But first initialize the API.
+
+{{{
+# Include Erfurt-APP-Class
+require_once 'App.php';
+
+# Creating an instance of Erfurt API
+$app = Erfurt_App::getInstance( );
+}}}
+
+You need to authentificate on Erfurt with an valid user access from your installed OntoWiki. I use the OntoWiki admin access data: root // root .
+
+{{{
+# Authentification on OntoWiki (need for model access)
+$app->authenticate( 'root', 'root' );
+}}}
+
+So... lets get data and show them! 
+
+{{{
+# Get model OntoWiki Config.
+$model = $app->getStore()->getModel('http://localhost/OntoWiki/Config/');
+
+# Get and show all items of the model 
+echo "<pre>";
+var_dump ( $model->sparqlQuery('SELECT ?s ?p ?o WHERE {?s ?p ?o}') ); 
+echo "</pre>";
+}}}
+
+Too many code snippets? Here is the **complete code**.
+
+{{{
+<?php 
+
+$main_dir = rtrim(dirname(__FILE__), '/\\');
+
+# Set include paths
+$includePath  = get_include_path() . PATH_SEPARATOR;
+
+$includePath .= $main_dir . '/Erfurt/' . PATH_SEPARATOR;
+$includePath .= $main_dir . '/Erfurt/Erfurt/' . PATH_SEPARATOR;
+$includePath .= $main_dir . '/Zend/'. PATH_SEPARATOR;
+
+set_include_path($includePath);
+
+
+# Include Erfurt-APP-Class
+require_once 'App.php';
+
+# Creating an instance of Erfurt API
+$app = Erfurt_App::getInstance( );
+
+# Authentification on OntoWiki (need for model access)
+$app->authenticate( 'root', 'root' );
+
+# Get model OntoWiki Config.
+$model = $app->getStore()->getModel('http://localhost/OntoWiki/Config/');
+
+# Get and show all items of the model 
+echo "<pre>";
+var_dump ( $model->sparqlQuery('SELECT ?s ?p ?o WHERE {?s ?p ?o}') ); 
+echo "</pre>";
+}}}
+
+After executing it in your browser over http://localhost/MyErfurt/ you should see a big array structure like 
+
+{{{
+array(230) {
+  [0]=>
+  array(3) {
+    ["s"]=>
+    string(39) "http://ns.ontowiki.net/SysOnt/Anonymous"
+    ["p"]=>
+    string(40) "http://ns.ontowiki.net/SysOnt/denyAccess"
+    ["o"]=>
+    string(35) "http://ns.ontowiki.net/SysOnt/Login"
+  }
+  [1] ...
+}}}
+
+
+== What we have done ==
+
+In your MyErfurt folder should be the following items:
+
+  * MyErfurt / Erfurt - **Symbolic link or raw folder**
+  * MyErfurt / Zend - **Symbolic link or raw folder**
+  * MyErfurt / index.php - **instantiate and query etc.**
+
+And you should changed following file
+
+  * MyErfurt / Erfurt / config.ini - **DBS Access data**
