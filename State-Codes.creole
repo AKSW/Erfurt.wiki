@@ -1,0 +1,7 @@
+Status codes can be retrieved by calling $erfurt->getState(). It returns an array with two key: 'code' and 'message'.
+
+= Erfurt State Codes =
+  * Erfurt_State::IDLE
+  * Erfurt_State::PARSING
+  * Erfurt_State::INSERTING
+  * Erfurt_State::INDEXING
