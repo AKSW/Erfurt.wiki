@@ -39,7 +39,6 @@ That is possible, if you keep in mind how to store the data in the cache, which 
 The following example try to explain how to create a set of application objects with the help of the cache, which could maybe be used to create a resource list. Doing it in this way, that resources are only created one time. After the creation they can be received from the cached until they are invalidated because of store changes.
 
 {{{
-
 $erfurt = Erfurt_App::getInstance();
 $queryCache = $erfurt->getQueryCache();
 $objectCache = $erfurt->getCache();
