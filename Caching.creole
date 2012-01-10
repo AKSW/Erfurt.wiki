@@ -1,6 +1,6 @@
 In order to get closer to the performance of relational database-backed Web applications, we developed an approach for improving the performance of triple stores by caching query results and even complete application objects. The selective invalidation of cache objects, following updates of the underlying knowledge bases, is based on analysing the graph patterns of cached SPARQL queries in order to obtain information about what kind of updates will change the query result.
 
-[http://aksw.org/Projects/QueryCache Link to the Project page]
+[[Link to the Project page|http://aksw.org/Projects/QueryCache]]
 
 The PHP implementation of the cache integrated into the Erfurt layer of OntoWiki. The caching component is part of the latest release and is also used by other web applications build on the Erfurt middleware. This implementation furthermore supports application specific object caching with SPARQL dependencies.
 
@@ -34,7 +34,7 @@ If you use OntoWiki and Erfurt SPARQL interfaces, the cache is used by default.
 The more interesting part for OntoWiki and Extension developers is that Object Cache. If application object, created on the basis of a SPARQL query result, have to be cached, it is recommended to use that cache. That cache maintains automatically the actuality of object cache elements. If an SPARQL query result is being invalidated because of store changes, the ObjectCache is being notified to invalidate also all object cache entries, that were created on the basis of that newly invalidated SPARQL query.
 That is possible, if you keep in mind how to store the data in the cache, which is exemplarily visialized on the following depiction.
 
-[http://aksw.org/Projects/QueryCache/files?get=savequerydia2.png]
+{{http://aksw.org/Projects/QueryCache/files?get=savequerydia2.png|Diagram}}
 
 The following example try to explain how to create a set of application objects with the help of the cache, which could maybe be used to create a resource list. Doing it in this way, that resources are only created one time. After the creation they can be received from the cached until they are invalidated because of store changes.
 
