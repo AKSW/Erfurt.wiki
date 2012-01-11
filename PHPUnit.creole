@@ -5,7 +5,9 @@ This page describes how to set up a test environment for execute Erfurt PHPUnit 
 For **Ubuntu** execute
 
 {{{
-sudo apt-get install php5 phpunit
+sudo apt-get install php-pear
+sudo pear config-set auto_discover 1
+sudo pear install pear.phpunit.de/PHPUnit
 }}}
 
 After install PHPUnit on your machine go to Erfurt folder and execute PHPUnit with
