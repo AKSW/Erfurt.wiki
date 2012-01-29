@@ -16,20 +16,49 @@ After that Erfurt knows you.
 
 == Create all tables from Erfurt manually ==
 
-If you need to set up a backend based on Erfurt you need many tables. Here you get a short install script which creates all 14 tables for you.
+If you need to set up a backend based on Erfurt you need many tables. Here you get a short install script which creates all 14 tables for you. 
 
 {{{
-// Please use config-import code from "Before you start" section to 
-// get db connection parameters.
+<?php 
+
+if ( false == file_exists ( dirname ( __FILE__ ) . '/Erfurt/config.ini' ) ) {
+    echo 'Abort: config.ini in Erfurt is missing! 
+Please rename of the .ini-dist files to config.ini.
+';
+    exit ();
+}
+
+// installation area ---------------------------------------------------
+
+require 'Zend/Config/Ini.php';
+require 'Erfurt/App.php';
+require 'Erfurt/Cache/Backend/QueryCache/Database.php';
+require 'Erfurt/Sparql/SimpleQuery.php';
+require 'Erfurt/Store/Exception.php';
+require 'Erfurt/Syntax/RdfParser.php';
+
+$config = new Zend_Config_Ini ( dirname ( __FILE__ ) . '/Erfurt/config.ini', 'private' );
 
 // Get an Erfurt instance
 $app = Erfurt_App::getInstance();
+$store = $app->getStore();
 
 // Authenticate to database backend
 $app->authenticate($config->store->zenddb->username, $config->store->zenddb->password);
 
-// Create standard tables
-$model = $app->getStore()->createTables ();
+// Create standard tables (try an addStatement call to provoke Erfurt create the tables)
+$t = time ();
+if ( false == $store->isModelAvailable('http://ns.ontowiki.net/SysOnt/', true) ) {
+    $store->getNewModel ( 'http://ns.ontowiki.net/SysOnt/' );
+}
+$store->addStatement (
+    'http://ns.ontowiki.net/SysOnt/', $t, $t, $t,
+    array('value' => $t, 'type' => 'literal')
+);
+$store->deleteMatchingStatements ( 
+    'http://ns.ontowiki.net/SysOnt/', $t, $t, $t,
+    array('value' => $t, 'type' => 'literal')
+);
 
 // Creates cache tables
 $c = new Erfurt_Cache_Backend_QueryCache_Database ();
