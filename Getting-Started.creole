@@ -1,5 +1,7 @@
 Following a short overview how you can start with the Erfurt-API as a standalone app to interact with the data store over SPARQL.
 
+There are two different backends available for Erfurt. One is our Erfurt integrated MySQL store, the other option is virtuoso. In the following both options are described. All section specific to MySQL are marked with [MySQL] and those specific to a setup with virtuoso are marked with [Virtuoso].
+
 == Install Erfurt API ==
 Make a folder where you want.
 {{{
@@ -14,7 +16,7 @@ Now you should have following items in MyErfurt folder:
   * MyErfurt / Erfurt - *Symbolic link or raw folder*
   * MyErfurt / Zend - *Symbolic link or raw folder*
 
-== Give Erfurt DBS access ==
+== Give Erfurt DBS access [MySQL] ==
 
 Now, go into MyErfurt/Erfurt/Erfurt folder 
 
@@ -34,6 +36,9 @@ After that, update **config.ini** with your access data. You should change only 
 store.zenddb.username 
 store.zenddb.password 
 }}}
+
+== Connect Erfurt to Virtuoso [Virtuoso] ==
+TODO ...
 
 == Playing with fancy models ==
 
