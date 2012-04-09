@@ -39,6 +39,10 @@ store.zenddb.password
 
 == Connect Erfurt to Virtuoso [Virtuoso] ==
 TODO ...
+Make sure virtuoso is installed, if not please install it (on debian systems you have to {{{apt-get install virtuosos-opensource php5-odbc}}} which will bring with it all necessary dependencies).
+
+Add your Erfurt-folder to the following line in {{{/etc/virtuoso-opensource-6.1/virtuoso.ini}}}:
+{{{DirsAllowed              = ., /usr/share/virtuoso-opensource-6.1/vad}}}
 
 == Playing with fancy models ==
 
