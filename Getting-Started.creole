@@ -46,7 +46,9 @@ store.zenddb.password
 
 == Connect Erfurt to Virtuoso [Virtuoso] ==
 Add your Erfurt-folder to the following line in {{{/etc/virtuoso-opensource-6.1/virtuoso.ini}}}:
-{{{DirsAllowed              = ., /usr/share/virtuoso-opensource-6.1/vad}}}
+{{{
+DirsAllowed = ., /usr/share/virtuoso-opensource-6.1/vad, /path/to/MyErfurt/Erfurt/Erfurt
+}}}
 
 Now, go into MyErfurt/Erfurt/Erfurt folder 
 
