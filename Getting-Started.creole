@@ -31,7 +31,7 @@ Now, go into MyErfurt/Erfurt/Erfurt folder
 cd MyErfurt/Erfurt
 }}}
 
-and copy one of the config.ini-dist- files to config.ini. If you use MySQL, rename **config.ini-dist-mysql** to **config.ini**. For Virtuoso take the -virtuoso one. 
+and copy one of the **config.ini-dist-mysql** files to **config.ini**.
 
 {{{
 cp config.ini-dist-mysql config.ini
@@ -47,6 +47,26 @@ store.zenddb.password
 == Connect Erfurt to Virtuoso [Virtuoso] ==
 Add your Erfurt-folder to the following line in {{{/etc/virtuoso-opensource-6.1/virtuoso.ini}}}:
 {{{DirsAllowed              = ., /usr/share/virtuoso-opensource-6.1/vad}}}
+
+Now, go into MyErfurt/Erfurt/Erfurt folder 
+
+{{{
+cd MyErfurt/Erfurt
+}}}
+
+and copy the **config.ini-dist-virtuoso** files to **config.ini**.
+
+{{{
+cp config.ini-dist-virtuoso config.ini
+}}}
+
+After that, ceck **config.ini** if the access data correct. Usually the pre-settings should work.
+
+{{{
+store.virtuoso.dsn      = vos505
+store.virtuoso.username = dba
+store.virtuoso.password = dba
+}}}
 
 == Playing with fancy models ==
 
