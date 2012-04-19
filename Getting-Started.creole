@@ -10,27 +10,27 @@ We assume, that you have installed one of MySQL or Virtuoso. For instructions ho
 On Debian systems it might be enough to run {{{apt-get install virtuoso-opensource php5-odbc}}} which will bring with it all necessary dependencies.
 
 == Install Erfurt API ==
-Create a new folder (e.g. {{MyErfurt}}) somewhere on your file system, where your web server can find it.
+Create a new folder (e.g. {{{MyErfurt}}}) somewhere on your file system, where your web server can find it.
 {{{
 mkdir MyErfurt
 }}}
 Clone the Erfurt source code or download a zip release from github.
-Move the downloaded {{Erfurt}} folder into the new Folder (in our example {{MyErfurt}}).
+Move the downloaded {{{Erfurt}}} folder into the new Folder (in our example {{{MyErfurt}}}).
 
 Get a copy of the Zend-Framework.
-You can [[download|http://framework.zend.com/download/latest]] it and move the folder {{ZendFramework-xx/library/Zend}} ({{xx}} is the Zend version number) into the {{MyErfurt}} folder.
+You can [[download|http://framework.zend.com/download/latest]] it and move the folder {{{ZendFramework-xx/library/Zend}}} ({{{xx}}} is the Zend version number) into the {{{MyErfurt}}} folder.
 Alternatively you can copy it from an existing OntoWiki installation or create a symbolic link to it.
 
 == Folder structure ==
 
 Now you should have following items in MyErfurt folder:
 
-  * {{MyErfurt/Erfurt}} - *Symbolic link or raw folder*
-  * {{MyErfurt/Zend}} - *Symbolic link or raw folder*
+  * {{{MyErfurt/Erfurt}}} - *Symbolic link or raw folder*
+  * {{{MyErfurt/Zend}}} - *Symbolic link or raw folder*
 
 == Give Erfurt DBS access [MySQL] ==
 
-Now, go into {{MyErfurt/Erfurt/Erfurt}} folder 
+Now, go into {{{MyErfurt/Erfurt/Erfurt}}} folder 
 
 {{{
 cd MyErfurt/Erfurt/Erfurt
@@ -50,12 +50,12 @@ store.zenddb.password
 }}}
 
 == Connect Erfurt to Virtuoso [Virtuoso] ==
-Add your Erfurt-folder to the following line in {{{/etc/virtuoso-opensource-6.1/virtuoso.ini}}}:
+Add your Erfurt-folder to the following line in {{{/etc/virtuoso-opensource-xx/virtuoso.ini}}} ({{{xx}}} is the Zend version number):
 {{{
-DirsAllowed = ., /usr/share/virtuoso-opensource-6.1/vad, /path/to/MyErfurt/Erfurt/Erfurt
+DirsAllowed = ., /usr/share/virtuoso-opensource-xx/vad, /path/to/MyErfurt/Erfurt/Erfurt
 }}}
 
-Now, go into {{MyErfurt/Erfurt/Erfurt}} folder 
+Now, go into {{{MyErfurt/Erfurt/Erfurt}}} folder 
 
 {{{
 cd MyErfurt/Erfurt/Erfurt
