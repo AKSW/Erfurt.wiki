@@ -10,25 +10,30 @@ We assume, that you have installed one of MySQL or Virtuoso. For instructions ho
 On Debian systems it might be enough to run {{{apt-get install virtuoso-opensource php5-odbc}}} which will bring with it all necessary dependencies.
 
 == Install Erfurt API ==
-Make a folder where you want.
+Create a new folder (e.g. {{MyErfurt}}) somewhere on your file system, where your web server can find it.
 {{{
 mkdir MyErfurt
 }}}
-Clone the source files or download a zip release from github. Move these files into the new Folder. Get a copy of the Zend-Framework ([[download|http://framework.zend.com/download/latest]]) or copy from or symlink to a exisiting ontowiki installation). Also put it in the folder.
+Clone the Erfurt source code or download a zip release from github.
+Move the downloaded {{Erfurt}} folder into the new Folder (in our example {{MyErfurt}}).
+
+Get a copy of the Zend-Framework.
+You can [[download|http://framework.zend.com/download/latest]] it and move the folder {{ZendFramework-xx/library/Zend}} ({{xx}} is the Zend version number) into the {{MyErfurt}} folder.
+Alternatively you can copy it from an existing OntoWiki installation or create a symbolic link to it.
 
 == Folder structure ==
 
 Now you should have following items in MyErfurt folder:
 
-  * MyErfurt / Erfurt - *Symbolic link or raw folder*
-  * MyErfurt / Zend - *Symbolic link or raw folder*
+  * {{MyErfurt/Erfurt}} - *Symbolic link or raw folder*
+  * {{MyErfurt/Zend}} - *Symbolic link or raw folder*
 
 == Give Erfurt DBS access [MySQL] ==
 
-Now, go into MyErfurt/Erfurt/Erfurt folder 
+Now, go into {{MyErfurt/Erfurt/Erfurt}} folder 
 
 {{{
-cd MyErfurt/Erfurt
+cd MyErfurt/Erfurt/Erfurt
 }}}
 
 and copy one of the **config.ini-dist-mysql** files to **config.ini**.
@@ -50,10 +55,10 @@ Add your Erfurt-folder to the following line in {{{/etc/virtuoso-opensource-6.1/
 DirsAllowed = ., /usr/share/virtuoso-opensource-6.1/vad, /path/to/MyErfurt/Erfurt/Erfurt
 }}}
 
-Now, go into MyErfurt/Erfurt/Erfurt folder 
+Now, go into {{MyErfurt/Erfurt/Erfurt}} folder 
 
 {{{
-cd MyErfurt/Erfurt
+cd MyErfurt/Erfurt/Erfurt
 }}}
 
 and copy the **config.ini-dist-virtuoso** files to **config.ini**.
@@ -62,7 +67,7 @@ and copy the **config.ini-dist-virtuoso** files to **config.ini**.
 cp config.ini-dist-virtuoso config.ini
 }}}
 
-After that, ceck **config.ini** if the access data correct. Usually the pre-settings should work.
+After that, check **config.ini** if the access data correct. Usually the pre-settings should work.
 
 {{{
 store.virtuoso.dsn      = vos505
@@ -97,7 +102,7 @@ require_once 'App.php';
 $app = Erfurt_App::getInstance( );
 }}}
 
-You need to authentificate on Erfurt with an valid user access from your installed OntoWiki. I use the OntoWiki admin access data: root // root .
+You need to authentificate on Erfurt with a valid user access from your installed OntoWiki. I use the OntoWiki admin access data: root // root .
 
 {{{
 # Authentification on OntoWiki (need for model access)
