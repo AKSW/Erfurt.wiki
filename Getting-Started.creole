@@ -14,7 +14,7 @@ Make a folder where you want.
 {{{
 mkdir MyErfurt
 }}}
-Clone the source files or download a zip release from github. Move these files into the new Folder. Get a copy of the Zend-Framework ([[download|http://framework.zend.com/download/latest]] or copy from or symlink to a exisiting ontowiki installation). Also put it in the folder.
+Clone the source files or download a zip release from github. Move these files into the new Folder. Get a copy of the Zend-Framework ([[download|http://framework.zend.com/download/latest]]) or copy from or symlink to a exisiting ontowiki installation). Also put it in the folder.
 
 == Folder structure ==
 
