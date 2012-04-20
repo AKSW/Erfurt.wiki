@@ -3,6 +3,7 @@ Following a short overview how you can start with the Erfurt-API as a standalone
 There are two different backends available for Erfurt. One is our Erfurt integrated MySQL store, the other option is virtuoso. In the following both options are described. All section specific to MySQL are marked with [MySQL] and those specific to a setup with virtuoso are marked with [Virtuoso].
 
 We assume, that you have installed one of MySQL or Virtuoso. For instructions how to install and setup Virtuoso please read the documentation at:
+* https://github.com/AKSW/OntoWiki/wiki/VirtuosoBackend
 * http://docs.openlinksw.com/virtuoso/installation.html
 * http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/VOSIndex
 * http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/VOSUsageWindows
