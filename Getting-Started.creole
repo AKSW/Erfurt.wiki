@@ -70,7 +70,7 @@ cp config.ini-dist-virtuoso config.ini
 After that, check **config.ini** if the access data correct. Usually the pre-settings should work.
 
 {{{
-store.virtuoso.dsn      = vos505
+store.virtuoso.dsn      = VOS
 store.virtuoso.username = dba
 store.virtuoso.password = dba
 }}}
@@ -92,39 +92,58 @@ $includePath .= $main_dir . '/Zend/'. PATH_SEPARATOR;
 set_include_path($includePath);
 }}}
 
-Now we can include stuff from Erfurt-folder. But first initialize the API.
+Now we include and configure the Zend Autoloader which includes required classes.
 
 {{{
-# Include Erfurt-APP-Class
-require_once 'App.php';
+# Include Zend Autoloader
+require_once 'Zend/Loader/Autoloader.php';
 
-# Creating an instance of Erfurt API
-$app = Erfurt_App::getInstance( );
+# Configure Zend Autoloader
+$autoloader = Zend_Loader_Autoloader::getInstance();
+$autoloader->registerNamespace('Erfurt_');
 }}}
 
-You need to authentificate on Erfurt with a valid user access from your installed OntoWiki. I use the OntoWiki admin access data: root // root .
+As the environment is prepared we can initialize the API by instantiating the {{{Erfurt_App}}}.
 
 {{{
-# Authentification on OntoWiki (need for model access)
-$app->authenticate( 'root', 'root' );
+# Creating an instance of Erfurt API
+$app = Erfurt_App::getInstance();
+}}}
+
+You need to authenticate on Erfurt with a valid user.
+The easiest is use the user and password of you database connection (the one you have configured in {{{default.ini}}})
+If you have an OntoWiki installation running with the same database you can also use a valid user access from your installed OntoWiki.
+The example reads the user name and password from {{{default.ini}}}:
+
+{{{
+# Authentification on Erfurt (needed for model access)
+$dbUser = $app->getStore()->getDbUser();
+$dbPass = $app->getStore()->getDbPassword();
+$app->authenticate($dbUser, $dbPass);
 }}}
 
 So... lets get data and show them! 
 
 {{{
-# Get model OntoWiki Config.
-$model = $app->getStore()->getModel('http://localhost/OntoWiki/Config/');
+# Get a new model
+try {
+    # Create it if it doesn't exist
+    $model = $app->getStore()->getNewModel('http://localhost/MyErfurt');
+} catch (Erfurt_Store_Exception $e) {
+    # Get it if it already exists
+    $model = $app->getStore()->getModel('http://localhost/MyErfurt');
+}
 
 # Get and show all items of the model 
 echo "<pre>";
-var_dump ( $model->sparqlQuery('SELECT ?s ?p ?o WHERE {?s ?p ?o}') ); 
+var_dump($model->sparqlQuery('SELECT ?s ?p ?o WHERE {?s ?p ?o}')); 
 echo "</pre>";
 }}}
 
 Too many code snippets? Here is the **complete code**.
 
 {{{
-<?php 
+<?php
 
 $main_dir = rtrim(dirname(__FILE__), '/\\');
 
@@ -137,50 +156,58 @@ $includePath .= $main_dir . '/Zend/'. PATH_SEPARATOR;
 
 set_include_path($includePath);
 
+# Include Zend Autoloader
+require_once 'Zend/Loader/Autoloader.php';
 
-# Include Erfurt-APP-Class
-require_once 'App.php';
+# Configure Zend Autoloader
+$autoloader = Zend_Loader_Autoloader::getInstance();
+$autoloader->registerNamespace('Erfurt_');
 
 # Creating an instance of Erfurt API
-$app = Erfurt_App::getInstance( );
+$app = Erfurt_App::getInstance();
 
-# Authentification on OntoWiki (need for model access)
-$app->authenticate( 'root', 'root' );
+# Authentification on Erfurt (needed for model access)
+$dbUser = $app->getStore()->getDbUser();
+$dbPass = $app->getStore()->getDbPassword();
+$app->authenticate($dbUser, $dbPass);
 
-# Get model OntoWiki Config.
-$model = $app->getStore()->getModel('http://localhost/OntoWiki/Config/');
+# Get a new model
+try {
+    # Create it if it doesn't exist
+    $model = $app->getStore()->getNewModel('http://localhost/MyErfurt');
+} catch (Erfurt_Store_Exception $e) {
+    # Get it if it already exists
+    $model = $app->getStore()->getModel('http://localhost/MyErfurt');
+}
 
 # Get and show all items of the model 
 echo "<pre>";
-var_dump ( $model->sparqlQuery('SELECT ?s ?p ?o WHERE {?s ?p ?o}') ); 
+var_dump ($model->sparqlQuery('SELECT ?s ?p ?o WHERE {?s ?p ?o}')); 
 echo "</pre>";
+
+?>
 }}}
 
-After executing it in your browser over http://localhost/MyErfurt/ you should see a big array structure like 
+After executing it in your browser by calling {{{http://localhost/MyErfurt/}}} you should see an array structure like this one:
 
 {{{
-array(230) {
-  [0]=>
-  array(3) {
-    ["s"]=>
-    string(39) "http://ns.ontowiki.net/SysOnt/Anonymous"
-    ["p"]=>
-    string(40) "http://ns.ontowiki.net/SysOnt/denyAccess"
-    ["o"]=>
-    string(35) "http://ns.ontowiki.net/SysOnt/Login"
-  }
-  [1] ...
+array (size=1)
+  0 => 
+    array (size=3)
+      's' => string 'http://localhost/MyErfurt' (length=25)
+      'p' => string 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type' (length=47)
+      'o' => string 'http://www.w3.org/2002/07/owl#Ontology' (length=38)
 }}}
 
 
 == What we have done ==
 
-In your MyErfurt folder should be the following items:
+Your MyErfurt folder contains the following items:
 
-  * MyErfurt / Erfurt - **Symbolic link or raw folder**
-  * MyErfurt / Zend - **Symbolic link or raw folder**
-  * MyErfurt / index.php - **instantiate and query etc.**
+  * {{{MyErfurt/Erfurt}}} - **Symbolic link or raw folder**
+  * {{{MyErfurt/Zend}}} - **Symbolic link or raw folder**
+  * {{{MyErfurt/index.php}}} - **instantiate and query etc.**
 
-And you should changed following file
+And you should have created and maybe changed the following file
 
-  * MyErfurt / Erfurt / config.ini - **DBS Access data**
+  * {{{MyErfurt/Erfurt/Erfurt/config.ini}}} - **DBS Access data**
