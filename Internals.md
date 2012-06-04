@@ -22,9 +22,7 @@ If you need to set up a backend based on Erfurt you need many tables. Here you g
 <?php 
 
 if ( false == file_exists ( dirname ( __FILE__ ) . '/Erfurt/config.ini' ) ) {
-    echo 'Abort: config.ini in Erfurt is missing! 
-Please rename of the .ini-dist files to config.ini.
-';
+    echo 'Abort: config.ini in Erfurt is missing! Please rename of the .ini-dist files to config.ini.';
     exit ();
 }
 
