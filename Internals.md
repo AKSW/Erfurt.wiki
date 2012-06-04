@@ -1,24 +1,24 @@
 This page should contain advanced Erfurt information. 
 
-== Before you start ==
+## Before you start
 
 You need to authenticate you if you would to change anything in the data store. Be aware that most of this information based on a MySQL backend!
 
 A quick and dirty way to directly import Erfurt config.ini and use it:
 
-{{{
+```
 $config = new Zend_Config_Ini ( YOUR_PROJECT_ROOT . 'libraries/Erfurt/Erfurt/config.ini', 'private' );
 
 Erfurt_App::getInstance ()->authenticate ( $config->store->zenddb->username, $config->store->zenddb->password  );
-}}}
+```
 
 After that Erfurt knows you.
 
-== Create all tables from Erfurt manually ==
+## Create all tables from Erfurt manually
 
 If you need to set up a backend based on Erfurt you need many tables. Here you get a short install script which creates all 14 tables for you. 
 
-{{{
+```
 <?php 
 
 if ( false == file_exists ( dirname ( __FILE__ ) . '/Erfurt/config.ini' ) ) {
@@ -67,15 +67,15 @@ $c->createCacheStructure ();
 // Creates versioning tables
 $v = new Erfurt_Versioning ();
 $v->isVersioningEnabled ();
-}}}
+```
 
-== Create a new knowledge base ==
+## Create a new knowledge base
 
 A knowledge base is a container which groups your triples. Creating a knowledge base is easy:
 
-{{{
+```
 Erfurt_App::getInstance ()->getStore ()->getNewModel ( $graphUri );
-}}}
+```
 
 **graphUri** contains the URI for your new knowledge base. After execute this command your tables should be changed. 
 
@@ -94,12 +94,12 @@ Table **ef_stmt**:
 
 With addStatement you are able to create a new triple. First function code:
 
-{{{
+```
 addStatement ($graphUri, 
               $subject, 
               $predicate, 
               $object);
-}}}
+```
 
 This function has four parameters:
 # **GraphURI**: Its a URI. Same as a knowledge base in OntoWiki. In other words it is a container which groups your triples. 
@@ -107,9 +107,9 @@ This function has four parameters:
 # **Predicate**: same as 2. for predicate.
 # **Object**: If you would like to save an URI, you need to use an array > The _value_-field contains your URI string and the _type_-field contains 'uri'.
 
-=== Example ===
+### Example
 
-{{{
+```
 <?php
 
 // ...
@@ -124,7 +124,7 @@ Erfurt_App::getInstance()
 // ...
 
 ?>
-}}}
+```
 
 This short code snippet gets an instance of Erfurt, returns a store instance and executes addStatement function with four parameters.
 
