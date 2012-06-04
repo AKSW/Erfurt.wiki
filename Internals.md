@@ -2,7 +2,9 @@ This page should contain advanced Erfurt information.
 
 ## Before you start
 
-You need to authenticate you if you would to change anything in the data store. Be aware that most of this information based on a MySQL backend!
+_Be aware that most of this information is based on a MySQL backend!_
+
+If you are going to change anything in the data store you need to authenticate against it.
 
 A quick and dirty way to directly import Erfurt config.ini and use it:
 
