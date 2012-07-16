@@ -90,7 +90,7 @@ Table **ef_stmt**:
 | id | g | s | p | o | s_r | p_r | o_r | st | ot | ol | od | od_r |
 | | *newGraphId* | *graphUri* | http://www.w3.org/1999/02/22-rdf-syntax-ns#type | http://www.w3.org/2002/07/owl#Ontology | NULL | NULL | NULL | 0 | 0 | | | NULL |
 
-== Create a new triple with addStatement ==
+## Create a new triple with addStatement
 
 With addStatement you are able to create a new triple. First function code:
 
@@ -102,10 +102,10 @@ addStatement ($graphUri,
 ```
 
 This function has four parameters:
-# **GraphURI**: Its a URI. Same as a knowledge base in OntoWiki. In other words it is a container which groups your triples. 
-# **Subject**: URI of your subject. 
-# **Predicate**: same as 2. for predicate.
-# **Object**: If you would like to save an URI, you need to use an array > The _value_-field contains your URI string and the _type_-field contains 'uri'.
+* **GraphURI**: Its a URI. Same as a knowledge base in OntoWiki. In other words it is a container which groups your triples. 
+* **Subject**: URI of your subject. 
+* **Predicate**: same as 2. for predicate.
+* **Object**: If you would like to save an URI, you need to use an array > The _value_-field contains your URI string and the _type_-field contains 'uri'.
 
 ### Example
 
