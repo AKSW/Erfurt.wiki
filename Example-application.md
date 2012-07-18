@@ -1,0 +1,1 @@
+Here's an example Linked Data application consuming people's FOAF profiles, using Erfurt : https://raw.github.com/olberger/Erfurt/master/example-app.php
