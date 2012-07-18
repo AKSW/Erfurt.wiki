@@ -180,3 +180,9 @@ Your `MyErfurt` folder contains the following items:
 And you should have created and maybe changed the following file
 
   * `MyErfurt/Erfurt/Erfurt/config.ini` - _DBS Access data_
+
+## What's next
+
+Next, you'd want to try consuming Linked Data.
+
+See an [[Example application]], consuming FOAF profiles, for instance.
