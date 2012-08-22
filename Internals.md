@@ -52,11 +52,11 @@ if ( false == $store->isModelAvailable('http://ns.ontowiki.net/SysOnt/', true) )
     $store->getNewModel ( 'http://ns.ontowiki.net/SysOnt/' );
 }
 $store->addStatement (
-    'http://ns.ontowiki.net/SysOnt/', $t, $t, $t,
+    'http://ns.ontowiki.net/SysOnt/', $t, $t,
     array('value' => $t, 'type' => 'literal')
 );
 $store->deleteMatchingStatements ( 
-    'http://ns.ontowiki.net/SysOnt/', $t, $t, $t,
+    'http://ns.ontowiki.net/SysOnt/', $t, $t,
     array('value' => $t, 'type' => 'literal')
 );
 
