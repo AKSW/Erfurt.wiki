@@ -1,12 +1,20 @@
+---
+layout: page
+title: Erfurtapplicationframework
+---
+
+# Erfurt Application Framework
+
 Following a short overview how you can start with the Erfurt-API as a standalone app to interact with the data store over SPARQL.
 
 There are two different backends available for Erfurt. One is our Erfurt integrated MySQL store, the other option is virtuoso. In the following both options are described. All section specific to MySQL are marked with **MySQL** and those specific to a setup with virtuoso are marked with **Virtuoso**.
 
 We assume, that you have installed one of MySQL or Virtuoso. For instructions how to install and setup Virtuoso please read the documentation at:
-* https://github.com/AKSW/OntoWiki/wiki/VirtuosoBackend
-* http://docs.openlinksw.com/virtuoso/installation.html
-* http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/VOSIndex
-* http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/VOSUsageWindows
+
+* <https://github.com/AKSW/OntoWiki/wiki/VirtuosoBackend>
+* <http://docs.openlinksw.com/virtuoso/installation.html>
+* <http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/VOSIndex>
+* <http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/VOSUsageWindows>
 
 On Debian systems it might be enough to run `apt-get install virtuoso-opensource php5-odbc` which will bring with it all necessary dependencies.
  
@@ -154,7 +162,7 @@ Too many code snippets? Here is the `complete code`.
     } catch (Erfurt_Store_Exception $e) {
         # Get it if it already exists
         $model = $app->getStore()->getModel('http://localhost/MyErfurt');
-    }
+    https://raw.github.com/olberger/Erfurt/master/example-app.php}
 
     # Get and show all items of the model 
     echo "<pre>";
@@ -185,4 +193,4 @@ And you should have created and maybe changed the following file
 
 Next, you'd want to try consuming Linked Data.
 
-See an [[Example application]], consuming FOAF profiles, for instance.
+See an [Example application](https://raw.github.com/olberger/Erfurt/master/example-app.php), consuming FOAF profiles, for instance.
