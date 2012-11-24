@@ -9,9 +9,11 @@ If you are going to change anything in the data store you need to authenticate a
 A quick and dirty way to directly import Erfurt config.ini and use it:
 
 ```
-$config = new Zend_Config_Ini ( YOUR_PROJECT_ROOT . 'libraries/Erfurt/Erfurt/config.ini', 'private' );
-
-Erfurt_App::getInstance ()->authenticate ( $config->store->zenddb->username, $config->store->zenddb->password  );
+$backend = Erfurt_App::getInstance ()->getConfig()->store->backend;
+$username = Erfurt_App::getInstance ()->getConfig()->store->{$backend}->username;
+$password = Erfurt_App::getInstance ()->getConfig()->store->{$backend}->password;
+        
+$this->_erfurt->authenticate($username, $password);
 ```
 
 After that Erfurt knows you.
