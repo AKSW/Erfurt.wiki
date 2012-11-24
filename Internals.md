@@ -32,21 +32,21 @@ if ( false == file_exists ( dirname ( __FILE__ ) . '/Erfurt/config.ini' ) ) {
 
 // installation area ---------------------------------------------------
 
-require 'Zend/Config/Ini.php';
 require 'Erfurt/App.php';
 require 'Erfurt/Cache/Backend/QueryCache/Database.php';
 require 'Erfurt/Sparql/SimpleQuery.php';
 require 'Erfurt/Store/Exception.php';
 require 'Erfurt/Syntax/RdfParser.php';
 
-$config = new Zend_Config_Ini ( dirname ( __FILE__ ) . '/Erfurt/config.ini', 'private' );
-
 // Get an Erfurt instance
 $app = Erfurt_App::getInstance();
 $store = $app->getStore();
 
 // Authenticate to database backend
-$app->authenticate($config->store->zenddb->username, $config->store->zenddb->password);
+$backend = $app->getConfig()->store->backend;
+$username = $app->getConfig()->store->{$backend}->username;
+$password = $app->getConfig()->store->{$backend}->password;
+$app->authenticate($username, $password);
 
 // Create standard tables (try an addStatement call to provoke Erfurt create the tables)
 $t = time ();
