@@ -13,7 +13,7 @@ $backend = Erfurt_App::getInstance ()->getConfig()->store->backend;
 $username = Erfurt_App::getInstance ()->getConfig()->store->{$backend}->username;
 $password = Erfurt_App::getInstance ()->getConfig()->store->{$backend}->password;
         
-$this->_erfurt->authenticate($username, $password);
+Erfurt_App::getInstance ()->authenticate($username, $password);
 ```
 
 After that Erfurt knows you.
