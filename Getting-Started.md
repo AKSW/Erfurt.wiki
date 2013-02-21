@@ -1,8 +1,3 @@
----
-layout: page
-title: Erfurtapplicationframework
----
-
 # Erfurt Application Framework
 
 Following a short overview how you can start with the Erfurt-API as a standalone app to interact with the data store over SPARQL.
