@@ -1,3 +1,5 @@
+Here we collect all the stuff which negatively affects the performance of Erfurt. 
+
 ## in_array
 
 | Filename / Function                          | Count |
