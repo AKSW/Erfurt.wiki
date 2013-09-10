@@ -9,3 +9,7 @@ Check our [Getting Started Guide](https://github.com/AKSW/Erfurt/wiki/Getting-St
 * [How To interact with Data Store](https://github.com/AKSW/Erfurt/wiki/Howto-interact-with-datastore) - Here you will find an introduction about setup Erfurt framework and to send/receive/analyze sparql queries.
 * [Increase performance by using ObjectCache](https://github.com/AKSW/Erfurt/wiki/About-ObjectCache) or [QueryCache](About-QueryCache).
 * Introductions to [coding standards](https://github.com/AKSW/OntoWiki/wiki/Coding-Standards) we are working with
+
+## Internals & developers
+
+* [Performance-Lacks](https://github.com/AKSW/Erfurt/wiki/Performance-lacks) - Areas and functions which have a lack in speed 
