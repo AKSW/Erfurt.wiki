@@ -12,5 +12,9 @@ Check our [Getting Started Guide](https://github.com/AKSW/Erfurt/wiki/Getting-St
 
 ## Internals & developers
 
+### Test Environment
 * [Setup Test Environment](https://github.com/AKSW/Erfurt/wiki/PHPUnit) - Install PHPUnit 3.5
+* [Tested Code Areas](https://github.com/AKSW/Erfurt/wiki/Test-Code-Areas)
+
+### Performance
 * [Performance-Lacks](https://github.com/AKSW/Erfurt/wiki/Performance-lacks) - Areas and functions which have a lack in speed 
