@@ -1,10 +1,18 @@
 This page lists code areas which are more or less covered by unit tests.
 
+# Integration Tests
+
 ## Store
 
 * Adapter
-  * Virtuoso - Class to handle ODBC requests between Virtuoso server and Erfurt.
+  * VirtuosoIntegrationTest - Class to handle ODBC requests between Virtuoso server and Erfurt.
+     * addMultipleStatements
      * addStatement
+     * buildLiteralString
+     * buildTripleString
      * __construct
+     * countWhereMatches - Counts number of triples for given SPARQL-query
      * *existence* - Means, is class available
-     * splitArray (formerly array_split)
+     * importRdf
+     * listTables
+     * splitArray - *(formerly array_split)*
