@@ -2,6 +2,8 @@ This page lists code areas which are more or less covered by unit tests.
 
 # Integration Tests
 
+Files are located under **tests/integration/Erfurt**.
+
 ## Store
 
 * Adapter
