@@ -24,7 +24,16 @@ After PHPUnit was installed, you can switch to the root folder of your Erfurt in
 make test
 ```
 
-to start the TestSuite. 
+to start the TestSuite.
+
+### Integration tests
+If you also want to execute the integration tests you have to go to the `tests` folder and move `config.ini.dist` to `config.ini`. In the `config.ini` you see that the integration tests connect to a virtuoso instance with the DSN (Data Source Name) `VOS_TEST`. You should make sure to setup a second virtuoso instance available under this DSN.
+
+You should then access this virtuoso instance once with an OntoWiki (e.g. by temporarily changing its DSN) to get all necessary model into the store.
+
+```
+make test
+```
 
 ## Notice
 
