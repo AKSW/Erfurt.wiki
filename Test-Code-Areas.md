@@ -7,7 +7,7 @@ Files are located under **tests/integration/Erfurt**.
 ## Store
 
 * Adapter
-  * VirtuosoIntegrationTest - Class to handle ODBC requests between Virtuoso server and Erfurt. The following list contains all tested functions:
+  * **VirtuosoIntegrationTest** - Class to handle ODBC requests between Virtuoso server and Erfurt. The following list contains all tested functions:
      * addMultipleStatements
      * addStatement
      * buildLiteralString
@@ -15,6 +15,7 @@ Files are located under **tests/integration/Erfurt**.
      * connection
      * __construct
      * countWhereMatches - Counts number of triples for given SPARQL-query
+     * createModel
      * *existence* - Means, is class available
      * importRdf
      * listTables
