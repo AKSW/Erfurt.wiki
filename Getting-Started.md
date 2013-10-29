@@ -11,7 +11,7 @@ We assume, that you have installed one of MySQL or Virtuoso. For instructions ho
 * <http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/VOSIndex>
 * <http://virtuoso.openlinksw.com/dataspace/dav/wiki/Main/VOSUsageWindows>
 
-On Debian systems it might be enough to run `apt-get install virtuoso-opensource php5-odbc` which will bring with it all necessary dependencies.
+On Debian systems it might be enough to run `apt-get install virtuoso-opensource php5-odbc php5-xml` which will bring with it all necessary dependencies.
  
 ## Install Erfurt API
 Create a new folder (e.g. `MyErfurt`) somewhere on your file system, where your web server can find it.
