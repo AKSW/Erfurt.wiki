@@ -33,9 +33,9 @@ Now you should have following items in MyErfurt folder:
 
 ## Give Erfurt DBS access **MySQL**
 
-Now, go into `MyErfurt/Erfurt/library/Erfurt` folder 
+Now, go into `MyErfurt/Erfurt/Erfurt` folder 
 
-    cd MyErfurt/Erfurt/library/Erfurt
+    cd MyErfurt/Erfurt/Erfurt
 
 and copy one of the `config.ini-dist-mysql` files to `config.ini`.
 
